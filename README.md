@@ -1,4 +1,4 @@
-# ember
+# Amber
 
 > A small, readable, from-first-principles async runtime for Linux.
 > Work-stealing executor · `epoll` reactor · hierarchical timer wheel.
