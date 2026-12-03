@@ -1,0 +1,46 @@
+# Dependency policy.
+#
+# Ember's dependency graph is deliberately tiny: `libc`, `crossbeam-deque`, and
+# the in-tree `ember-macros`. Anything else needs a good reason.
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = []
+
+# Licences we accept for dependencies. Both are compatible with our own
+# MIT OR Apache-2.0 outbound licence.
+[licenses]
+version = 2
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+deny = [
+    # A second async runtime inside the async runtime would be absurd.
+    { name = "tokio" },
+    { name = "async-std" },
+    { name = "smol" },
+    # `syn`/`quote` are deliberately absent from ember-macros.
+    { name = "syn" },
+    { name = "quote" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-org = { github = ["ember-rs"] }

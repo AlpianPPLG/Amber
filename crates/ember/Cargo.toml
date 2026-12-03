@@ -1,0 +1,56 @@
+[package]
+name = "ember"
+description = "A small, readable, from-first-principles async runtime: work-stealing executor, epoll reactor and a hierarchical timer wheel."
+keywords = ["async", "runtime", "executor", "epoll", "futures"]
+categories = ["asynchronous", "network-programming", "concurrency"]
+readme = "../../README.md"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+libc = { workspace = true }
+crossbeam-deque = { workspace = true }
+ember-macros = { workspace = true, optional = true }
+
+[features]
+default = ["macros"]
+macros = ["dep:ember-macros"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+
+# Each bench is a plain binary with its own `main` and a ~60-line harness in
+# `benches/support.rs`, instead of pulling in `criterion` (~20 crates). The
+# trade-off: no statistical analysis, but the numbers are stable enough to catch
+# regressions and the dependency graph stays at two crates.
+[[bench]]
+name = "executor"
+harness = false
+
+[[bench]]
+name = "timers"
+harness = false
+
+[[bench]]
+name = "reactor"
+harness = false

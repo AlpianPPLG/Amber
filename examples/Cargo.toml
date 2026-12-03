@@ -1,0 +1,43 @@
+[package]
+name = "ember-examples"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Runnable examples for the ember async runtime."
+
+# A separate package rather than `crates/ember/examples/` so that the examples
+# can only use ember's *public* API. If an example needs a `pub(crate)` item to
+# compile, that is a design bug in the public API, not a reason to reach inside.
+
+[dependencies]
+ember = { path = "../crates/ember" }
+
+[[bin]]
+name = "hello"
+path = "src/bin/hello.rs"
+
+[[bin]]
+name = "timers"
+path = "src/bin/timers.rs"
+
+[[bin]]
+name = "echo-server"
+path = "src/bin/echo-server.rs"
+
+[[bin]]
+name = "channel"
+path = "src/bin/channel.rs"
+
+[[bin]]
+name = "timeouts"
+path = "src/bin/timeouts.rs"
+
+[[bin]]
+name = "graceful-shutdown"
+path = "src/bin/graceful-shutdown.rs"
+
+[[bin]]
+name = "fan-out"
+path = "src/bin/fan-out.rs"

@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = ["crates/ember", "crates/ember-macros", "examples"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ember-rs/ember"
+authors = ["The Ember contributors"]
+
+[workspace.dependencies]
+ember-macros = { path = "crates/ember-macros", version = "0.1.0" }
+libc = "0.2"
+crossbeam-deque = "0.8"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+
+[profile.bench]
+inherits = "release"
+debug = true
